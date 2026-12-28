@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
+  --navy: #10243b;
+  --navy-dark: #091827;
+  --orange: #f97316;
+  --orange-dark: #ea580c;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #17212b;
+  --muted: #667085;
+  --surface: #f1f5f8;
+  --border: #e2e8ef;
 }
 
 @theme inline {
@@ -12,15 +19,214 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--orange);
+  color: #ffffff;
+}
+
+.container-main {
+  width: min(1280px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: 104px;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--orange-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-label::before {
+  content: "";
+  width: 25px;
+  height: 2px;
+  background: currentColor;
+}
+
+.section-heading {
+  color: var(--navy);
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -1.7px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 25px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--orange);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 750;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--orange-dark);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 25px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 3px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.service-card {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 30px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--orange);
+  box-shadow: 0 14px 35px rgba(16, 36, 59, 0.08);
+}
+
+.form-field {
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid #d7dee7;
+  border-radius: 3px;
+  background: #ffffff;
+  padding: 14px 15px;
+  color: var(--navy);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-field:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+.form-field::placeholder {
+  color: #98a2b3;
+}
+
+[data-reveal] {
+  opacity: 1;
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 50px;
+  background: #20b85a;
+  padding: 14px 21px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 768px) {
+  .container-main {
+    width: min(100% - 36px, 600px);
+  }
+
+  .section-padding {
+    padding-block: 72px;
+  }
+
+  .section-heading {
+    letter-spacing: -1px;
+  }
+
+  .whatsapp-float {
+    right: 15px;
+    bottom: 15px;
+    padding: 13px 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
